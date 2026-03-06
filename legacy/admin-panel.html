@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - HealthStaff Connect</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="page-header">
+        <div class="container">
+            <h1>Admin Panel</h1>
+            <p>Manage hospitals, professionals, and platform operations</p>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Statistics Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Pending Verifications</h3>
+                <div class="value" id="pendingVerificationsCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Hospitals</h3>
+                <div class="value" id="totalHospitalsCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Professionals</h3>
+                <div class="value" id="totalProfessionalsCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Active Offers</h3>
+                <div class="value" id="activeOffersCount">0</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div style="margin-bottom: 2rem; border-bottom: 2px solid var(--border-color);">
+            <button class="btn btn-secondary" onclick="showTab('hospitals')" id="tabHospitals">Hospitals</button>
+            <button class="btn btn-secondary" onclick="showTab('professionals')" id="tabProfessionals">Professionals</button>
+            <button class="btn btn-secondary" onclick="showTab('offers')" id="tabOffers">Offers</button>
+            <button class="btn btn-secondary" onclick="showTab('disputes')" id="tabDisputes">Disputes</button>
+        </div>
+
+        <!-- Hospitals Tab -->
+        <div id="tabContentHospitals" class="tab-content">
+            <div class="action-section">
+                <h2>Hospital Registrations</h2>
+                <div id="hospitalsList">
+                    <p style="color: var(--text-secondary);">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professionals Tab -->
+        <div id="tabContentProfessionals" class="tab-content" style="display: none;">
+            <div class="action-section">
+                <h2>Professional Registrations</h2>
+                <div id="professionalsList">
+                    <p style="color: var(--text-secondary);">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Offers Tab -->
+        <div id="tabContentOffers" class="tab-content" style="display: none;">
+            <div class="action-section">
+                <h2>All Offers</h2>
+                <div id="offersList">
+                    <p style="color: var(--text-secondary);">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disputes Tab -->
+        <div id="tabContentDisputes" class="tab-content" style="display: none;">
+            <div class="action-section">
+                <h2>Disputes & Issues</h2>
+                <div id="disputesList">
+                    <p style="color: var(--text-secondary);">No disputes at the moment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAdminDashboard();
+            showTab('hospitals');
+        });
+    </script>
+</body>
+</html>
+
+
+
+

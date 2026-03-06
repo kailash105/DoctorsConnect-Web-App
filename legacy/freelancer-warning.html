@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Important Legal Declaration - HealthStaff Connect</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="page-header">
+        <div class="container">
+            <h1>Legal & Safety Declaration</h1>
+            <p>Please read and acknowledge before proceeding</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="warning-box">
+                <h3>⚠️ Important Legal & Safety Requirements</h3>
+                <p style="font-weight: 600; margin-bottom: 1rem; color: #78350F;">
+                    Before proceeding with registration, you must acknowledge and agree to the following:
+                </p>
+                <ul>
+                    <li><strong>Skills Verification:</strong> All skills you select must be genuine, verifiable, and currently applicable. You must be able to demonstrate these skills upon request.</li>
+                    <li><strong>Qualification Validity:</strong> All qualifications entered must be legally valid, from recognized institutions, and not falsified in any manner.</li>
+                    <li><strong>Legal Compliance:</strong> Providing false information is against the law and will result in immediate account termination, legal action, and potential criminal prosecution.</li>
+                    <li><strong>Platform Policy:</strong> Violation of verification requirements will lead to permanent ban from the platform and may be reported to relevant healthcare regulatory authorities.</li>
+                    <li><strong>Role Eligibility:</strong> You may only select roles for which you meet the minimum eligibility criteria. Selection of roles without proper qualifications is prohibited.</li>
+                    <li><strong>Professional Responsibility:</strong> As a healthcare professional, you are responsible for maintaining the highest standards of care and ethics. Any misconduct will be reported to appropriate authorities.</li>
+                </ul>
+            </div>
+
+            <div class="info-box" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 0.75rem; color: var(--text-primary);">Additional Information:</h3>
+                <ul style="margin-left: 1.5rem; color: var(--text-primary);">
+                    <li>Your profile will undergo verification before being made visible to hospitals.</li>
+                    <li>Pay rates are determined by hospitals based on urgency and role requirements. Freelancers cannot set their own rates.</li>
+                    <li>You must maintain accurate availability status to ensure smooth coordination.</li>
+                    <li>All interactions and duties will be logged for audit and quality assurance purposes.</li>
+                </ul>
+            </div>
+
+            <form id="declarationForm" onsubmit="handleDeclarationAcceptance(event)" style="margin-top: 2rem;">
+                <div class="form-group">
+                    <label style="display: flex; align-items: flex-start; cursor: pointer;">
+                        <input type="checkbox" id="agreeDeclaration" name="agreeDeclaration" required 
+                               style="width: auto; margin-right: 0.75rem; margin-top: 0.25rem;">
+                        <span>
+                            <strong>I acknowledge that I have read and understood the above legal declaration.</strong>
+                            <br>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">
+                                I confirm that all information I provide will be accurate, verifiable, and legally compliant. 
+                                I understand the consequences of providing false information.
+                            </span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="navigateTo('index.html')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">I Agree - Proceed to Registration</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        function handleDeclarationAcceptance(event) {
+            event.preventDefault();
+            
+            if (!document.getElementById('agreeDeclaration').checked) {
+                alert('You must acknowledge the declaration to proceed.');
+                return;
+            }
+
+            // Store declaration acceptance
+            saveToLocalStorage('declarationAccepted', {
+                accepted: true,
+                timestamp: new Date().toISOString()
+            });
+
+            navigateTo('freelancer-register.html');
+        }
+    </script>
+</body>
+</html>
+
+
+
+

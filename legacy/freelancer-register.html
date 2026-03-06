@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Registration - HealthStaff Connect</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="page-header">
+        <div class="container">
+            <h1>Professional Registration</h1>
+            <p>Register as a healthcare professional for freelancing and extra duty opportunities</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="info-box">
+                <p><strong>Note:</strong> Your profile will be verified before being visible to hospitals. Please provide accurate information matching your legal documents.</p>
+            </div>
+
+            <form id="freelancerRegistrationForm" onsubmit="handleFreelancerRegistration(event)">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.3rem; color: var(--text-primary);">Basic Information</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City <span class="required">*</span></label>
+                        <input type="text" id="city" name="city" required placeholder="Your current city">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+91 XXXXXXXXXX">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="governmentId">Government Registration ID</label>
+                    <input type="text" id="governmentId" name="governmentId" placeholder="e.g., Nursing Council ID, Medical Council ID">
+                    <small style="color: var(--text-secondary); font-size: 0.85rem; display: block; margin-top: 0.25rem;">
+                        If you have a professional registration ID from a recognized authority, please enter it here.
+                    </small>
+                </div>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.3rem; color: var(--text-primary);">Qualification & Experience</h2>
+
+                <div class="form-group">
+                    <label for="highestQualification">Highest Qualification <span class="required">*</span></label>
+                    <input type="text" id="highestQualification" name="highestQualification" required 
+                           placeholder="e.g., B.Sc Nursing, GNM, Diploma in OT Technician">
+                    <small style="color: var(--text-secondary); font-size: 0.85rem; display: block; margin-top: 0.25rem;">
+                        Enter your highest relevant healthcare qualification
+                    </small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="yearOfPassing">Year of Passing <span class="required">*</span></label>
+                        <input type="number" id="yearOfPassing" name="yearOfPassing" required 
+                               placeholder="YYYY" min="1950" max="2030">
+                    </div>
+                    <div class="form-group">
+                        <label for="totalExperience">Total Experience (Years) <span class="required">*</span></label>
+                        <input type="number" id="totalExperience" name="totalExperience" required 
+                               placeholder="Years" min="0" step="0.5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="skillSet">Skill Set</label>
+                    <textarea id="skillSet" name="skillSet" placeholder="List your key skills, specializations, and certifications (e.g., Ventilator Management, Emergency Response, OT Assistance)"></textarea>
+                </div>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.3rem; color: var(--text-primary);">Availability & Preferences</h2>
+
+                <div class="form-group">
+                    <label for="maxTravelDistance">Maximum Travel Distance (km) <span class="required">*</span></label>
+                    <input type="number" id="maxTravelDistance" name="maxTravelDistance" required 
+                           placeholder="Maximum distance you can travel" min="1">
+                    <small style="color: var(--text-secondary); font-size: 0.85rem; display: block; margin-top: 0.25rem;">
+                        Maximum distance from your location you're willing to travel for duties
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="availabilityType">Availability Type <span class="required">*</span></label>
+                    <select id="availabilityType" name="availabilityType" required>
+                        <option value="">Select availability</option>
+                        <option value="immediate">Immediate Availability (Can start right away)</option>
+                        <option value="scheduled">Scheduled Availability (Available on specific days/hours)</option>
+                        <option value="emergency">Emergency Only (Only for urgent/emergency cases)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="availabilityDetailsGroup" style="display: none;">
+                    <label for="availabilityDetails">Availability Details</label>
+                    <textarea id="availabilityDetails" name="availabilityDetails" 
+                              placeholder="Specify your available days and hours (e.g., Monday-Friday, 8 AM - 6 PM)"></textarea>
+                </div>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <div class="info-box">
+                    <p><strong>Important:</strong> You will select eligible roles in the next step. Only roles matching your qualifications and experience will be available for selection.</p>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="navigateTo('index.html')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Continue to Role Selection</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/freelancer.js"></script>
+    <script>
+        // Show availability details field when "Scheduled" is selected
+        document.getElementById('availabilityType').addEventListener('change', function() {
+            const detailsGroup = document.getElementById('availabilityDetailsGroup');
+            if (this.value === 'scheduled') {
+                detailsGroup.style.display = 'block';
+                document.getElementById('availabilityDetails').required = true;
+            } else {
+                detailsGroup.style.display = 'none';
+                document.getElementById('availabilityDetails').required = false;
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+

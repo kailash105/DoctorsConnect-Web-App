@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Dashboard - HealthStaff Connect</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="page-header">
+        <div class="container">
+            <h1 id="professionalNameDisplay">Professional Dashboard</h1>
+            <p>Manage your offers and availability</p>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Status Badge -->
+        <div style="margin-bottom: 2rem; text-align: center;">
+            <span id="verificationStatus" class="verification-badge">⏳ Pending Verification</span>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Pending Offers</h3>
+                <div class="value" id="pendingOffersCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Accepted Offers</h3>
+                <div class="value" id="acceptedOffersCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Completed Duties</h3>
+                <div class="value" id="completedDutiesCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Eligible Roles</h3>
+                <div class="value" id="eligibleRolesCount">0</div>
+            </div>
+        </div>
+
+        <!-- Important Notice -->
+        <div class="info-box" style="margin-bottom: 2rem;">
+            <p><strong>Important:</strong> Pay rates are determined by hospitals based on urgency and role requirements. You cannot set your own rates. Review each offer carefully before accepting.</p>
+        </div>
+
+        <!-- Offers Section -->
+        <div class="action-section">
+            <h2>Incoming Offers</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                Review offers from hospitals. Accept or reject based on your availability and preferences.
+            </p>
+            <div id="offersList">
+                <p style="color: var(--text-secondary);">Loading...</p>
+            </div>
+        </div>
+
+        <!-- Profile Info -->
+        <div class="action-section">
+            <h2>Your Profile</h2>
+            <div id="profileInfo">
+                <p style="color: var(--text-secondary);">Loading profile information...</p>
+            </div>
+            <button class="btn btn-secondary" onclick="navigateTo('freelancer-role-selection.html')" style="margin-top: 1rem;">
+                Manage Eligible Roles
+            </button>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/freelancer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFreelancerDashboard();
+            loadProfileInfo();
+        });
+
+        function loadProfileInfo() {
+            const professional = getFromLocalStorage('currentProfessional');
+            if (!professional) return;
+
+            const roles = (professional.eligibleRoles || []).map(roleId => {
+                const role = getRoleById(roleId);
+                return role ? role.name : 'Unknown';
+            });
+
+            const container = document.getElementById('profileInfo');
+            container.innerHTML = `
+                <div class="detail-row">
+                    <span class="label">Name:</span>
+                    <span class="value">${professional.fullName}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">City:</span>
+                    <span class="value">${professional.city}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Qualification:</span>
+                    <span class="value">${professional.highestQualification}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Experience:</span>
+                    <span class="value">${professional.totalExperience} years</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Availability:</span>
+                    <span class="value" style="text-transform: capitalize;">${professional.availabilityType}</span>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <strong style="font-size: 0.9rem; color: var(--text-secondary);">Eligible Roles:</strong>
+                    <p style="margin-top: 0.5rem; color: var(--text-primary);">
+                        ${roles.length > 0 ? roles.join(', ') : 'No roles selected yet'}
+                    </p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+
+
+
+

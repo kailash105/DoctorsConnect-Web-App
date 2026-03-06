@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Staffing Coordination Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="landing-container">
+        <header class="landing-header">
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" fill="#2563EB" opacity="0.15"/>
+                    <path d="M20 12 L20 28 M12 20 L28 20" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="20" cy="20" r="3" fill="#2563EB"/>
+                </svg>
+                <span class="logo-text">HealthStaff Connect</span>
+            </div>
+            <p class="tagline">Connecting Healthcare Professionals with Hospitals</p>
+        </header>
+
+        <main class="landing-main">
+            <div class="hero-section">
+                <div class="choice-section">
+                    <h1 class="landing-title">Welcome to Healthcare Staffing</h1>
+                    <p class="landing-subtitle">Please select your role to continue</p>
+                    
+                    <div class="option-cards">
+                        <div class="option-card hospital-option" onclick="navigateTo('hospital-register.html')">
+                            <div class="card-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>
+                                    <path d="M9 9v0M9 12v0M9 15v0M9 18v0"/>
+                                </svg>
+                            </div>
+                            <h2>I represent a Hospital</h2>
+                            <p>Post staffing requirements and find verified healthcare professionals for your facility</p>
+                            <div class="card-arrow">→</div>
+                        </div>
+
+                        <div class="option-card freelancer-option" onclick="navigateTo('freelancer-warning.html')">
+                            <div class="card-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <h2>I am Looking for Freelancing / Extra Duty</h2>
+                            <p>Find short-term, emergency, holiday, or overtime opportunities at healthcare facilities</p>
+                            <div class="card-arrow">→</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h2>Why Choose HealthStaff Connect?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <h3>Verified Professionals</h3>
+                        <p>All healthcare staff undergo verification</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <h3>Task-Based Roles</h3>
+                        <p>Clear, specific role definitions for transparency</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <h3>Emergency Support</h3>
+                        <p>24/7 availability for urgent staffing needs</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <h3>Safe & Ethical</h3>
+                        <p>Compliance with healthcare regulations</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="landing-footer">
+            <p>&copy; 2024 HealthStaff Connect. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>
+
